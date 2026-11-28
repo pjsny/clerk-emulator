@@ -19,7 +19,7 @@
     }
   },
   "bin": {
-    "clerk-emulator": "./dist/cli.js"
+    "clerk-emulator": "dist/cli.js"
   },
   "files": [
     "dist",
