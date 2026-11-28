@@ -96,8 +96,10 @@ export async function createSessionToken(
     claims.metadata = user.public_metadata;
   }
 
+  // `cat` marks the JWT as a session token; @clerk/backend >= 2.33.9 / 3.16.9
+  // rejects session tokens without it as `token-type-mismatch`.
   return new SignJWT(claims)
-    .setProtectedHeader({ alg: "RS256", kid, typ: "JWT" })
+    .setProtectedHeader({ alg: "RS256", kid, typ: "JWT", cat: "cl_B7d4PD111AAA" })
     .setIssuer(baseUrl)
     .setSubject(user.clerk_id)
     .setIssuedAt(now)
