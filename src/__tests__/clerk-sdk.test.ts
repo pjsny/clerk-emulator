@@ -190,8 +190,10 @@ describe("Clerk plugin - real @clerk/backend SDK", () => {
       headers: { Authorization: "Bearer invalid.token.here" },
     });
 
-    const result = await clerk.authenticateRequest(request, { jwtKey });
-    expect(result.isSignedIn).toBe(false);
+    // @clerk/backend 2.33.9 throws while decoding a malformed token instead of
+    // returning signed-out; either way the request must not authenticate.
+    const result = await clerk.authenticateRequest(request, { jwtKey }).catch(() => null);
+    expect(result?.isSignedIn ?? false).toBe(false);
   });
 
   it("session JWT includes sts claim", async () => {
